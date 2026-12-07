@@ -1,23 +1,50 @@
-const linkFields = document.querySelector('#content-fields').innerHTML;
+import { calendarPayload } from './calendar.js';
+
+function linkFields(id, label, icon, placeholder) {
+  return `
+    <label for="${id}">${label}</label>
+    <div class="input-frame">
+      <i data-lucide="${icon}" aria-hidden="true"></i>
+      <input id="${id}" name="url" type="text" inputmode="url" placeholder="${placeholder}" autocapitalize="off" spellcheck="false" aria-describedby="field-hint">
+    </div>`;
+}
 
 const panels = {
   link: {
     name: 'Link',
     hint: 'The page people will open when they scan.',
     placeholder: 'Enter a website address to preview a code.',
-    fields: linkFields,
+    fields: linkFields('url', 'Website address', 'globe', 'https://yourwebsite.com'),
   },
   document: {
     name: 'Document',
     hint: 'Use a PDF or sharing link that the people scanning will have permission to open.',
     placeholder: 'Enter a document link to preview a code.',
+    fields: linkFields('document-url', 'Document link', 'file-text', 'https://example.com/menu.pdf'),
+  },
+  image: {
+    name: 'Image',
+    hint: 'Paste the share link for a hosted image or gallery.',
+    placeholder: 'Enter an image link to preview a code.',
+    fields: linkFields('image-url', 'Image or gallery link', 'image', 'https://example.com/photo.jpg'),
+  },
+  audio: {
+    name: 'Audio',
+    hint: 'Paste a link to a recording, episode, or audio player.',
+    placeholder: 'Enter an audio link to preview a code.',
+    fields: linkFields('audio-url', 'Audio link', 'audio-lines', 'https://example.com/episode.mp3'),
+  },
+  calendar: {
+    name: 'Calendar event',
+    hint: 'Times use your device’s time zone. Calendar-aware scanners can add the event.',
+    placeholder: 'Enter an event title and start time to preview a code.',
     fields: `
-      <label for="document-url">Document link</label>
-      <div class="input-frame">
-        <i data-lucide="file-text" aria-hidden="true"></i>
-        <input id="document-url" name="url" type="text" inputmode="url" placeholder="https://example.com/menu.pdf" autocapitalize="off" spellcheck="false" aria-describedby="field-hint">
+      <label>Event title <input name="title" type="text" placeholder="Open house"></label>
+      <div class="field-row calendar-fields">
+        <label>Starts at <input name="start" type="datetime-local" aria-describedby="field-hint"></label>
+        <label>Ends at <span class="optional">(optional)</span> <input name="end" type="datetime-local"></label>
       </div>
-      <p class="field-hint" id="field-hint"></p>`,
+      <label>Event location <span class="optional">(optional)</span> <input name="venue" type="text" placeholder="Venue name or address"></label>`,
   },
   location: {
     name: 'Location',
@@ -28,8 +55,7 @@ const panels = {
       <div class="input-frame">
         <i data-lucide="map-pin" aria-hidden="true"></i>
         <input id="location" name="location" type="text" placeholder="10 Downing Street, London" aria-describedby="field-hint">
-      </div>
-      <p class="field-hint" id="field-hint"></p>`,
+      </div>`,
   },
   social: {
     name: 'Social',
@@ -39,8 +65,7 @@ const panels = {
       <div class="field-row social-fields">
         <label>Platform <select name="platform"><option value="instagram">Instagram</option><option value="linkedin">LinkedIn</option><option value="tiktok">TikTok</option><option value="youtube">YouTube</option><option value="x">X</option></select></label>
         <label>Profile URL or handle <input name="profile" type="text" placeholder="@yourname or https://…" autocapitalize="off" spellcheck="false" aria-describedby="field-hint"></label>
-      </div>
-      <p class="field-hint" id="field-hint"></p>`,
+      </div>`,
   },
   text: {
     name: 'Text',
@@ -48,8 +73,7 @@ const panels = {
     placeholder: 'Enter text to preview a code.',
     fields: `
       <label for="text">Plain text</label>
-      <textarea id="text" name="text" rows="3" placeholder="Write a message, an instruction, or a note…" aria-describedby="field-hint"></textarea>
-      <p class="field-hint" id="field-hint"></p>`,
+      <textarea id="text" name="text" rows="3" placeholder="Write a message, an instruction, or a note…" aria-describedby="field-hint"></textarea>`,
   },
   wifi: {
     name: 'Wi-Fi',
@@ -67,8 +91,7 @@ const panels = {
           <button type="button" class="password-toggle" aria-label="Show Wi-Fi password" aria-pressed="false"><i data-lucide="eye" aria-hidden="true"></i></button>
         </div>
       </div>
-      <label class="check-label"><input name="hidden" type="checkbox"> Hidden network</label>
-      <p class="field-hint" id="field-hint"></p>`,
+      <label class="check-label"><input name="hidden" type="checkbox"> Hidden network</label>`,
   },
   email: {
     name: 'Email',
@@ -77,8 +100,7 @@ const panels = {
     fields: `
       <label>Email address <input name="email" type="email" placeholder="hello@example.com" autocapitalize="off" spellcheck="false" autocomplete="off" aria-describedby="field-hint"></label>
       <label>Subject <span class="optional">(optional)</span> <input name="subject" type="text" placeholder="Say hello"></label>
-      <label>Message <span class="optional">(optional)</span> <textarea name="body" rows="2" placeholder="Write a message…"></textarea></label>
-      <p class="field-hint" id="field-hint"></p>`,
+      <label>Message <span class="optional">(optional)</span> <textarea name="body" rows="2" placeholder="Write a message…"></textarea></label>`,
   },
   phone: {
     name: 'Phone',
@@ -89,8 +111,7 @@ const panels = {
       <div class="input-frame">
         <i data-lucide="phone" aria-hidden="true"></i>
         <input id="phone" name="phone" type="tel" placeholder="+1 555 123 4567" aria-describedby="field-hint">
-      </div>
-      <p class="field-hint" id="field-hint"></p>`,
+      </div>`,
   },
   contact: {
     name: 'Contact',
@@ -105,8 +126,7 @@ const panels = {
       <div class="field-row">
         <label>Email <span class="optional">(optional)</span> <input name="email" type="email" placeholder="jane@example.com" autocapitalize="off" spellcheck="false"></label>
         <label>Phone <span class="optional">(optional)</span> <input name="phone" type="tel" placeholder="+1 555 123 4567"></label>
-      </div>
-      <p class="field-hint" id="field-hint"></p>`,
+      </div>`,
   },
 };
 
@@ -224,6 +244,9 @@ function contactPayload(values, form) {
 const encoders = {
   link: ({ url }) => httpUrl(url),
   document: ({ url }) => httpUrl(url),
+  image: ({ url }) => httpUrl(url),
+  audio: ({ url }) => httpUrl(url),
+  calendar: calendarPayload,
   location: locationPayload,
   social: socialPayload,
   text: ({ text }) => text.trim() ? text : '',
@@ -243,4 +266,12 @@ function readFields(panel) {
   ]));
 }
 
-export { encoders, panels, readFields };
+function renderFields(type, showExample = false) {
+  const { fields, hint } = panels[type];
+  const markup = showExample && type === 'link'
+    ? fields.replace('name="url"', 'name="url" value="https://example.com"')
+    : fields;
+  return `${markup}<p class="field-hint" id="field-hint">${hint}</p>`;
+}
+
+export { encoders, panels, readFields, renderFields };

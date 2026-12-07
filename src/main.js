@@ -1,17 +1,17 @@
 import '@fontsource-variable/dm-sans/wght.css';
 import './styles.css';
 import {
-  AlignLeft, ArrowUp, ArrowUpRight, AtSign, ChevronDown, Contact, Download,
-  Eye, EyeOff, FileText, Globe, Infinity, Layers, Link2, Mail, MapPin,
+  AlignLeft, ArrowUp, ArrowUpRight, AtSign, AudioLines, CalendarDays, ChevronDown, Contact, Download,
+  Eye, EyeOff, FileText, Globe, Image, Infinity, Layers, Link2, Mail, MapPin,
   Phone, Pipette, Plus, QrCode, RotateCcw, ShieldCheck, SlidersHorizontal,
   Wifi, createIcons,
 } from 'lucide';
-import { encoders, panels, readFields } from './content.js';
+import { encoders, panels, readFields, renderFields } from './content.js';
 import { createMatrix, createPng, drawSvg, hasContrast } from './qr.js';
 
 const icons = {
-  AlignLeft, ArrowUp, ArrowUpRight, AtSign, ChevronDown, Contact, Download,
-  Eye, EyeOff, FileText, Globe, Infinity, Layers, Link2, Mail, MapPin,
+  AlignLeft, ArrowUp, ArrowUpRight, AtSign, AudioLines, CalendarDays, ChevronDown, Contact, Download,
+  Eye, EyeOff, FileText, Globe, Image, Infinity, Layers, Link2, Mail, MapPin,
   Phone, Pipette, Plus, QrCode, RotateCcw, ShieldCheck, SlidersHorizontal, Wifi,
 };
 
@@ -43,7 +43,7 @@ const designs = {
   orchid: { foreground: '#623d7a', background: '#f6ecfd', shape: 'soft' },
 };
 const savedFields = new Map();
-let activeType = 'link';
+let activeType = tabs.find(tab => tab.getAttribute('aria-selected') === 'true').dataset.type;
 let lastPayload = '';
 let matrix;
 let animationFrame;
@@ -132,7 +132,7 @@ function chooseType(nextTab) {
     tab.tabIndex = tab === nextTab ? 0 : -1;
   }
 
-  panel.innerHTML = panels[activeType].fields;
+  panel.innerHTML = renderFields(activeType);
   panel.setAttribute('aria-labelledby', nextTab.id);
   for (const [name, value] of Object.entries(savedFields.get(activeType) || {})) {
     const field = panel.querySelector(`[name="${name}"]`);
@@ -282,5 +282,6 @@ pngButton.addEventListener('click', async () => {
   }
 });
 
+if (activeType === 'wifi') updateWifiFields();
 updateIcons();
 updatePreview();

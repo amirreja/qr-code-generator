@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#eff7f0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>{{title}}</title>
+    <meta name="description" content="{{description}}">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="{{title}}">
+    <meta property="og:description" content="{{description}}">
+    <meta property="og:image" content="{{root}}src/assets/imprint-print-study.webp">
+    <link rel="icon" href="{{root}}favicon.svg" type="image/svg+xml">
+    <script type="application/ld+json">{{schema}}
+    </script>
+    <script type="module" src="{{root}}src/main.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#generator">Skip to the QR generator</a>
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a class="wordmark" href="{{root}}" aria-label="Imprint home">
+          <span class="brand-mark" aria-hidden="true"><i data-lucide="qr-code"></i></span>
+          <span>imprint<span class="wordmark-dot">.</span></span>
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+          <a href="#generator" aria-current="location">Generator</a>
+          <a href="#how-it-works">How it works</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+        <a class="header-cta" href="{{root}}#qr-types">Explore QR types <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+      </div>
+    </header>
+
+    <main id="top">
+      <div class="generator-area">
+        <section class="shell masthead{{mastheadClass}}" aria-labelledby="page-title">
+          {{breadcrumbs}}
+          <h1 id="page-title">{{heading}}</h1>
+          <p class="intro">{{intro}}</p>
+        </section>
+
+        <section class="shell" id="generator" aria-label="QR code generator">
+          {{workbench}}
+        </section>
+      </div>
+
+      {{sections}}
+
+      <section class="shell faq" id="faq" aria-labelledby="faq-title">
+        <div class="faq-head">
+          <h2 id="faq-title">{{faqTitle}}</h2>
+        </div>
+        <div class="faq-list">
+          {{questions}}
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="shell footer-inner">
+        <a class="wordmark" href="{{root}}" aria-label="Imprint home">
+          <span class="brand-mark" aria-hidden="true"><i data-lucide="qr-code"></i></span>
+          <span>imprint<span class="wordmark-dot">.</span></span>
+        </a>
+        <p>Free static QR codes.</p>
+        <a href="#top" class="back-top">Back to top <i data-lucide="arrow-up" aria-hidden="true"></i></a>
+      </div>
+    </footer>
+  </body>
+</html>

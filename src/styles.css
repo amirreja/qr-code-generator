@@ -146,7 +146,22 @@ button:disabled { cursor: not-allowed; }
   text-wrap: pretty;
 }
 
-#generator, #how-it-works, #faq, #preview { scroll-margin-top: 1rem; }
+.category-masthead { text-align: left; padding-top: clamp(1.25rem, 2.8vw, 2.6rem); }
+.category-masthead h1 { font-size: clamp(2.35rem, 4.8vw, 4.6rem); }
+.category-masthead .intro { margin: .85rem 0 0; max-width: 45rem; }
+.breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+  margin-bottom: 1rem;
+  color: var(--muted);
+  font-size: .81rem;
+  font-weight: 620;
+}
+.breadcrumbs a { color: var(--accent-dark); text-underline-offset: .18em; }
+
+#generator, #qr-types, #how-it-works, #faq, #preview { scroll-margin-top: 1rem; }
 .workbench {
   border: 1px solid #d9e8dd;
   border-radius: 20px;
@@ -156,7 +171,7 @@ button:disabled { cursor: not-allowed; }
 }
 .type-tabs {
   display: grid;
-  grid-template-columns: repeat(9, minmax(0, 1fr));
+  grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: 5px;
   padding: 5px;
   background: #f4f8f5;
@@ -489,6 +504,67 @@ button:disabled { cursor: not-allowed; }
 .benefits svg { width: 18px; height: 18px; color: var(--accent); }
 .noscript-note { padding: 1rem; border: 1px solid var(--line); color: var(--muted); }
 
+.tool-directory { padding-block: clamp(2.65rem, 5vw, 4.6rem); }
+.directory-heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: .65rem 1.5rem;
+  margin-bottom: 1.25rem;
+}
+.directory-heading h2, .category-guide h2 { margin: 0; font-size: clamp(1.85rem, 3.7vw, 2.9rem); line-height: 1.08; letter-spacing: -.05em; }
+.directory-heading p { margin: .6rem 0 0; color: var(--muted); line-height: 1.45; }
+.directory-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .8rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.directory-related { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.tool-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: .75rem;
+  align-items: start;
+  height: 100%;
+  padding: 1rem 1.55rem 1rem .85rem;
+  border: 1px solid var(--line);
+  border-radius: .75rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+.tool-card:is(:hover, :focus-visible) { background: #f5fbf6; border-color: #89b49b; }
+.tool-card-icon {
+  display: grid;
+  place-items: center;
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: .55rem;
+  background: var(--mint);
+  color: var(--accent-dark);
+}
+.tool-card-copy { display: grid; gap: .28rem; }
+.tool-card-copy strong { font-size: .96rem; }
+.tool-card-copy > span { color: var(--muted); font-size: .83rem; line-height: 1.42; }
+.tool-card-arrow { position: absolute; right: .72rem; top: .88rem; width: .9rem; height: .9rem; color: var(--accent); }
+.category-guide { padding-top: clamp(2.65rem, 5vw, 4.6rem); }
+.steps.category-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .8rem;
+  margin-block: 1.2rem 0;
+}
+.steps.category-steps li {
+  border: 1px solid var(--line);
+  border-radius: .75rem;
+  padding: 1rem;
+}
+#qr-types + .guide { border-top: 1px solid var(--line); }
+
 .guide {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -570,6 +646,7 @@ button:disabled { cursor: not-allowed; }
   .design-options { gap: .35rem; }
   .design-tile { font-size: .665rem; }
   .type-tabs button { font-size: .72rem; }
+  .directory-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 @media (max-width: 730px) {
@@ -578,7 +655,7 @@ button:disabled { cursor: not-allowed; }
   .site-nav { display: none; }
   .wordmark { font-size: 1.55rem; }
   .header-cta { min-height: 38px; font-size: .77rem; }
-  .type-tabs { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3px; }
+  .type-tabs { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 3px; }
   .type-tabs button { min-height: 48px; }
   .type-tabs button svg { width: 16px; height: 16px; }
   .workbench { border-radius: 15px; }
@@ -590,6 +667,8 @@ button:disabled { cursor: not-allowed; }
   .guide, .faq { grid-template-columns: minmax(0, 1fr); }
   .guide-copy { grid-row: 1; }
   .guide-figure img { max-height: 350px; }
+  .directory-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .steps.category-steps { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 440px) {
@@ -600,10 +679,13 @@ button:disabled { cursor: not-allowed; }
   .intro { margin-top: .8rem; }
   .type-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .type-tabs button { flex-direction: row; gap: .3rem; }
+  .content-fields .calendar-fields { grid-template-columns: minmax(0, 1fr); }
   .design-tile { font-size: .66rem; }
   .benefits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .45rem; }
   .benefits div { flex-direction: column; text-align: center; }
   .footer-inner p { display: none; }
+  .directory-grid { gap: .55rem; }
+  .tool-card { grid-template-columns: minmax(0, 1fr); gap: .5rem; padding: .7rem; }
 }
 
 @media (max-width: 325px) {
@@ -613,6 +695,8 @@ button:disabled { cursor: not-allowed; }
   .type-tabs button { font-size: .65rem; }
   .design-options { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .content-fields .field-row { grid-template-columns: minmax(0, 1fr); }
+  .directory-grid { grid-template-columns: minmax(0, 1fr); }
+  .tool-card { grid-template-columns: auto minmax(0, 1fr); gap: .65rem; padding-right: 1.55rem; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
