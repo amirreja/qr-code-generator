@@ -40,7 +40,7 @@ function luminance(hex) {
 
 export function measureContrast({ foreground, background }) {
   const ratio = (luminance(background) + 0.05) / (luminance(foreground) + 0.05);
-  return { ratio: Math.max(ratio, 1 / ratio), readable: ratio >= 4.5 };
+  return { ratio: Math.max(ratio, 1 / ratio), readable: ratio >= 4.5, inverted: ratio < 1 };
 }
 
 export function hasContrast(style) {

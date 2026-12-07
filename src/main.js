@@ -76,7 +76,7 @@ function updatePreview() {
   const fields = readFields(panel);
   const hint = panel.querySelector('#field-hint');
   const style = selectedStyle();
-  const { ratio, readable } = measureContrast(style);
+  const { ratio, readable, inverted } = measureContrast(style);
   let payload = '';
   let error = '';
 
@@ -103,7 +103,8 @@ function updatePreview() {
   if (matrix) {
     art.innerHTML = drawSvg(matrix, style, 512);
     art.setAttribute('aria-label', `QR code preview for ${panels[activeType].name}`);
-    previewFeedback(readable ? 'ready' : 'error', readable ? 'Code ready' : 'Low contrast');
+    const contrastStatus = inverted ? 'Use darker ink' : 'Low contrast';
+    previewFeedback(readable ? 'ready' : 'error', readable ? 'Code ready' : contrastStatus);
   } else {
     art.replaceChildren();
     emptyMessage.textContent = error ? 'Check the content to preview a code.' : panels[activeType].placeholder;
