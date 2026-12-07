@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f7f5ed">
+    <meta name="theme-color" content="#eff7f0">
     <meta name="robots" content="noindex, nofollow">
     <title>Free QR Code Generator for Links, Wi-Fi &amp; More | Imprint</title>
-    <meta name="description" content="Create free static QR codes for links, text, Wi-Fi, email, calls, and contact cards. Customize the look and download a high-resolution PNG or SVG.">
+    <meta name="description" content="Create free static QR codes for links, documents, maps, Wi-Fi, and more. Customize the look and download a high-resolution PNG or SVG.">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Imprint • Free QR Code Generator">
     <meta property="og:description" content="Make custom QR codes on your device and download them in print-ready PNG or SVG.">
@@ -17,7 +17,7 @@
         "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "Imprint",
-        "description": "A free static QR code generator for links, text, Wi-Fi, email, phone numbers, and contact cards.",
+        "description": "A free static QR code generator for links, documents, maps, text, Wi-Fi, social profiles, email, phone numbers, and contact cards.",
         "applicationCategory": "UtilitiesApplication",
         "operatingSystem": "Any",
         "browserRequirements": "Requires JavaScript",
@@ -45,135 +45,149 @@
     </header>
 
     <main id="top">
-      <section class="shell masthead" aria-labelledby="page-title">
-        <div>
-          <p class="eyebrow"><span class="small-rule" aria-hidden="true"></span> Free QR code generator</p>
-          <h1 id="page-title">Make it <em>scannable.</em></h1>
-        </div>
-        <p class="intro">From a link to a Wi-Fi password, turn it into a QR code you can style, download, and keep.</p>
-      </section>
+      <div class="generator-area">
+        <section class="shell masthead" aria-labelledby="page-title">
+          <h1 id="page-title">Free <span class="heading-subject">QR code</span> <span class="heading-accent">generator</span></h1>
+          <p class="intro">Turn a link, a document, or a Wi-Fi network into a custom QR code. Make it yours and download it in seconds.</p>
+        </section>
 
-      <section class="shell" id="generator" aria-label="QR code generator">
-        <div class="workbench">
-          <div class="controls">
-            <div class="pane-heading">
-              <h2>Create your code</h2>
-            </div>
+        <section class="shell" id="generator" aria-label="QR code generator">
+          <div class="workbench">
             <div class="type-tabs" role="tablist" aria-label="QR content type">
               <button type="button" role="tab" id="tab-link" aria-controls="content-fields" aria-selected="true" data-type="link"><i data-lucide="link-2" aria-hidden="true"></i> Link</button>
+              <button type="button" role="tab" id="tab-document" aria-controls="content-fields" aria-selected="false" tabindex="-1" data-type="document"><i data-lucide="file-text" aria-hidden="true"></i> Document</button>
               <button type="button" role="tab" id="tab-text" aria-controls="content-fields" aria-selected="false" tabindex="-1" data-type="text"><i data-lucide="align-left" aria-hidden="true"></i> Text</button>
+              <button type="button" role="tab" id="tab-contact" aria-controls="content-fields" aria-selected="false" tabindex="-1" data-type="contact"><i data-lucide="contact" aria-hidden="true"></i> Contact</button>
+              <button type="button" role="tab" id="tab-location" aria-controls="content-fields" aria-selected="false" tabindex="-1" data-type="location"><i data-lucide="map-pin" aria-hidden="true"></i> Location</button>
               <button type="button" role="tab" id="tab-wifi" aria-controls="content-fields" aria-selected="false" tabindex="-1" data-type="wifi"><i data-lucide="wifi" aria-hidden="true"></i> Wi-Fi</button>
+              <button type="button" role="tab" id="tab-social" aria-controls="content-fields" aria-selected="false" tabindex="-1" data-type="social"><i data-lucide="at-sign" aria-hidden="true"></i> Social</button>
               <button type="button" role="tab" id="tab-email" aria-controls="content-fields" aria-selected="false" tabindex="-1" data-type="email"><i data-lucide="mail" aria-hidden="true"></i> Email</button>
               <button type="button" role="tab" id="tab-phone" aria-controls="content-fields" aria-selected="false" tabindex="-1" data-type="phone"><i data-lucide="phone" aria-hidden="true"></i> Phone</button>
-              <button type="button" role="tab" id="tab-contact" aria-controls="content-fields" aria-selected="false" tabindex="-1" data-type="contact"><i data-lucide="contact" aria-hidden="true"></i> Contact</button>
             </div>
 
-            <div id="content-fields" class="content-fields" role="tabpanel" aria-labelledby="tab-link">
-              <label for="url">Website address</label>
-              <div class="input-frame">
-                <i data-lucide="globe" aria-hidden="true"></i>
-                <input id="url" name="url" type="text" inputmode="url" autocapitalize="off" spellcheck="false" value="https://example.com" placeholder="https://yourwebsite.com" aria-describedby="field-hint">
-              </div>
-              <p class="field-hint" id="field-hint">The page people will open when they scan.</p>
-            </div>
+            <div class="workbench-body">
+              <div class="controls">
+                <div class="pane-heading">
+                  <h2>Add your content</h2>
+                </div>
+                <div id="content-fields" class="content-fields" role="tabpanel" aria-labelledby="tab-link">
+                  <label for="url">Website address</label>
+                  <div class="input-frame">
+                    <i data-lucide="globe" aria-hidden="true"></i>
+                    <input id="url" name="url" type="text" inputmode="url" autocapitalize="off" spellcheck="false" value="https://example.com" placeholder="https://yourwebsite.com" aria-describedby="field-hint">
+                  </div>
+                  <p class="field-hint" id="field-hint">The page people will open when they scan.</p>
+                </div>
 
-            <div class="appearance">
-              <div class="section-line">
-                <h3>Customize</h3>
-                <button type="button" id="reset-style" class="text-button"><i data-lucide="rotate-ccw" aria-hidden="true"></i> Reset style</button>
-              </div>
-
-              <div class="style-settings">
-                <fieldset class="style-field">
-                  <legend>Shape</legend>
-                  <div class="shape-options">
-                    <label class="shape-option">
-                      <input type="radio" name="shape" value="square" checked>
-                      <span><span class="shape-glyph" aria-hidden="true"></span> Square</span>
-                    </label>
-                    <label class="shape-option">
-                      <input type="radio" name="shape" value="soft">
-                      <span><span class="shape-glyph shape-soft" aria-hidden="true"></span> Soft</span>
-                    </label>
-                    <label class="shape-option">
-                      <input type="radio" name="shape" value="dot">
-                      <span><span class="shape-glyph shape-dot" aria-hidden="true"></span> Dots</span>
-                    </label>
+                <fieldset class="design-field">
+                  <legend>Choose a design</legend>
+                  <div class="design-options">
+                    <label class="design-card"><input type="radio" name="design" value="classic" checked><span class="design-tile"><span class="design-sample" aria-hidden="true"></span><span>Classic</span></span></label>
+                    <label class="design-card"><input type="radio" name="design" value="evergreen"><span class="design-tile"><span class="design-sample" aria-hidden="true"></span><span>Evergreen</span></span></label>
+                    <label class="design-card"><input type="radio" name="design" value="blueprint"><span class="design-tile"><span class="design-sample" aria-hidden="true"></span><span>Blueprint</span></span></label>
+                    <label class="design-card"><input type="radio" name="design" value="clay"><span class="design-tile"><span class="design-sample" aria-hidden="true"></span><span>Clay</span></span></label>
+                    <label class="design-card"><input type="radio" name="design" value="orchid"><span class="design-tile"><span class="design-sample" aria-hidden="true"></span><span>Orchid</span></span></label>
                   </div>
                 </fieldset>
 
-                <fieldset class="style-field">
-                  <legend>Ink color</legend>
-                  <div class="palette-options">
-                    <label class="swatch" style="--swatch: #222820" title="Ink"><input type="radio" name="palette" value="#222820" aria-label="Ink" checked><span></span></label>
-                    <label class="swatch" style="--swatch: #375044" title="Pine"><input type="radio" name="palette" value="#375044" aria-label="Pine"><span></span></label>
-                    <label class="swatch" style="--swatch: #a93722" title="Clay"><input type="radio" name="palette" value="#a93722" aria-label="Clay"><span></span></label>
-                    <label class="swatch" style="--swatch: #344e69" title="Denim"><input type="radio" name="palette" value="#344e69" aria-label="Denim"><span></span></label>
-                    <button type="button" id="toggle-colors" class="custom-color" aria-expanded="false" aria-controls="color-fields" aria-label="Custom colors" title="Custom colors"><i data-lucide="pipette" aria-hidden="true"></i></button>
+                <details class="appearance">
+                  <summary><span><i data-lucide="sliders-horizontal" aria-hidden="true"></i> Fine-tune design</span><i data-lucide="chevron-down" aria-hidden="true"></i></summary>
+                  <div class="appearance-controls">
+                    <div class="section-line">
+                      <button type="button" id="reset-style" class="text-button"><i data-lucide="rotate-ccw" aria-hidden="true"></i> Reset style</button>
+                    </div>
+                    <div class="style-settings">
+                      <fieldset class="style-field">
+                        <legend>Shape</legend>
+                        <div class="shape-options">
+                          <label class="shape-option">
+                            <input type="radio" name="shape" value="square" checked>
+                            <span><span class="shape-glyph" aria-hidden="true"></span> Square</span>
+                          </label>
+                          <label class="shape-option">
+                            <input type="radio" name="shape" value="soft">
+                            <span><span class="shape-glyph shape-soft" aria-hidden="true"></span> Soft</span>
+                          </label>
+                          <label class="shape-option">
+                            <input type="radio" name="shape" value="dot">
+                            <span><span class="shape-glyph shape-dot" aria-hidden="true"></span> Dots</span>
+                          </label>
+                        </div>
+                      </fieldset>
+
+                      <fieldset class="style-field">
+                        <legend>Ink color</legend>
+                        <div class="palette-options">
+                          <label class="swatch" style="--swatch: #222820" title="Ink"><input type="radio" name="palette" value="#222820" aria-label="Ink" checked><span></span></label>
+                          <label class="swatch" style="--swatch: #375044" title="Pine"><input type="radio" name="palette" value="#375044" aria-label="Pine"><span></span></label>
+                          <label class="swatch" style="--swatch: #a93722" title="Clay"><input type="radio" name="palette" value="#a93722" aria-label="Clay"><span></span></label>
+                          <label class="swatch" style="--swatch: #344e69" title="Denim"><input type="radio" name="palette" value="#344e69" aria-label="Denim"><span></span></label>
+                          <button type="button" id="toggle-colors" class="custom-color" aria-expanded="false" aria-controls="color-fields" aria-label="Custom colors" title="Custom colors"><i data-lucide="pipette" aria-hidden="true"></i></button>
+                        </div>
+                      </fieldset>
+                    </div>
+                    <div id="color-fields" class="color-fields" hidden>
+                      <label for="foreground">Ink <input type="color" id="foreground" value="#222820"></label>
+                      <label for="background">Background <input type="color" id="background" value="#ffffff"></label>
+                    </div>
                   </div>
-                </fieldset>
+                </details>
+                <p id="contrast-warning" class="field-hint field-error" hidden>Choose darker ink and a lighter background so cameras can read your code.</p>
               </div>
-              <div id="color-fields" class="color-fields" hidden>
-                <label for="foreground">Ink <input type="color" id="foreground" value="#222820"></label>
-                <label for="background">Background <input type="color" id="background" value="#ffffff"></label>
+
+              <div class="preview-pane" id="preview">
+                <div class="preview-heading">
+                  <h2>Live preview</h2>
+                  <div class="preview-state" id="preview-state" data-state="ready" role="status"><span aria-hidden="true"></span><span id="preview-status">Code ready</span></div>
+                </div>
+
+                <div class="preview-stage">
+                  <div class="preview-guides" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+                  <div class="qr-paper" id="qr-art" aria-label="QR code preview" role="img"></div>
+                  <div class="preview-empty" id="preview-empty" hidden>
+                    <i data-lucide="qr-code" aria-hidden="true"></i>
+                    <p>Enter content to preview a code.</p>
+                  </div>
+                </div>
+
+                <div class="export-bar">
+                  <div class="download-buttons">
+                    <button type="button" class="button-primary" id="download-png" disabled><i data-lucide="download" aria-hidden="true"></i> Download PNG</button>
+                    <button type="button" class="button-outline" id="download-svg" disabled aria-label="Download SVG">SVG <i data-lucide="arrow-up-right" aria-hidden="true"></i></button>
+                  </div>
+                  <div class="export-info">
+                    <span>PNG resolution</span>
+                    <label for="export-size" class="visually-hidden">PNG resolution</label>
+                    <select id="export-size" title="PNG resolution">
+                      <option value="512">512 × 512 px</option>
+                      <option value="1024" selected>1024 × 1024 px</option>
+                      <option value="2048">2048 × 2048 px</option>
+                    </select>
+                  </div>
+                </div>
+                <p id="export-status" class="visually-hidden" role="status"></p>
               </div>
-              <p id="contrast-warning" class="field-hint field-error" hidden>Choose darker ink and a lighter background so cameras can read your code.</p>
             </div>
           </div>
 
-          <div class="preview-pane">
-            <div class="preview-heading">
-              <h2>Live preview</h2>
-              <div class="preview-state" id="preview-state" data-state="ready" role="status"><span aria-hidden="true"></span><span id="preview-status">Code ready</span></div>
-            </div>
-
-            <div class="preview-stage">
-              <div class="preview-guides" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-              <div class="qr-paper" id="qr-art" aria-label="QR code preview" role="img"></div>
-              <div class="preview-empty" id="preview-empty" hidden>
-                <i data-lucide="qr-code" aria-hidden="true"></i>
-                <p>Enter content to preview a code.</p>
-              </div>
-            </div>
-
-            <div class="export-bar">
-              <div class="export-info">
-                <span>Static QR code</span>
-                <label for="export-size" class="visually-hidden">PNG resolution</label>
-                <select id="export-size" title="PNG resolution">
-                  <option value="512">512 × 512 px</option>
-                  <option value="1024" selected>1024 × 1024 px</option>
-                  <option value="2048">2048 × 2048 px</option>
-                </select>
-              </div>
-              <div class="download-buttons">
-                <button type="button" class="button-primary" id="download-png" disabled><i data-lucide="download" aria-hidden="true"></i> Download PNG</button>
-                <button type="button" class="button-outline" id="download-svg" disabled aria-label="Download SVG">SVG <i data-lucide="arrow-up-right" aria-hidden="true"></i></button>
-              </div>
-            </div>
-            <p id="export-status" class="visually-hidden" role="status"></p>
+          <div class="benefits" aria-label="Generator features">
+            <div><i data-lucide="shield-check" aria-hidden="true"></i><span>Generated on your device</span></div>
+            <div><i data-lucide="infinity" aria-hidden="true"></i><span>Free with no expiration</span></div>
+            <div><i data-lucide="layers" aria-hidden="true"></i><span>Print-ready PNG and SVG</span></div>
           </div>
-        </div>
-
-        <div class="benefits" aria-label="Generator features">
-          <div><i data-lucide="shield-check" aria-hidden="true"></i><span>Created on your device</span></div>
-          <div><i data-lucide="infinity" aria-hidden="true"></i><span>Free and never expires</span></div>
-          <div><i data-lucide="layers" aria-hidden="true"></i><span>Print-ready PNG &amp; SVG</span></div>
-        </div>
-        <noscript><p class="noscript-note">Enable JavaScript to create a QR code. Imprint uses it to generate the image in your browser.</p></noscript>
-      </section>
+          <noscript><p class="noscript-note">Enable JavaScript to create a QR code. Imprint uses it to generate the image in your browser.</p></noscript>
+        </section>
+      </div>
 
       <section class="shell guide" id="how-it-works" aria-labelledby="guide-title">
         <figure class="guide-figure">
           <img src="./src/assets/imprint-print-study.webp" width="1120" height="840" loading="lazy" decoding="async" alt="A printed QR motif on a cream card stacked over rust and sage paper">
-          <figcaption>From screen to paper</figcaption>
         </figure>
         <div class="guide-copy">
-          <p class="eyebrow"><span class="small-rule" aria-hidden="true"></span> How it works</p>
-          <h2 id="guide-title">Make a QR code<br>in three steps.</h2>
+          <h2 id="guide-title">How to make a QR code</h2>
           <ol class="steps">
-            <li><div><h3>Choose what it opens</h3><p>Pick a link, plain text, Wi-Fi, email, phone number, or contact card.</p></div></li>
-            <li><div><h3>Give it a look</h3><p>Choose a shape and colors. Keep dark ink on a light background for a clean scan.</p></div></li>
+            <li><div><h3>Choose what it opens</h3><p>Choose a QR type and enter the link, network details, or text you want to share.</p></div></li>
+            <li><div><h3>Give it a look</h3><p>Start with a design or choose your own colors and shape. Keep dark ink on a light background.</p></div></li>
             <li><div><h3>Download and test</h3><p>Use PNG for screens or SVG for print. Scan a proof at the final size before sharing.</p></div></li>
           </ol>
           <a class="guide-link" href="#generator">Make a QR code <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
@@ -182,8 +196,7 @@
 
       <section class="shell faq" id="faq" aria-labelledby="faq-title">
         <div class="faq-head">
-          <p class="eyebrow"><span class="small-rule" aria-hidden="true"></span> FAQ</p>
-          <h2 id="faq-title">Good to know.</h2>
+          <h2 id="faq-title">Frequently asked questions</h2>
         </div>
         <div class="faq-list">
           <details>

@@ -7,6 +7,41 @@ const panels = {
     placeholder: 'Enter a website address to preview a code.',
     fields: linkFields,
   },
+  document: {
+    name: 'Document',
+    hint: 'Use a PDF or sharing link that the people scanning will have permission to open.',
+    placeholder: 'Enter a document link to preview a code.',
+    fields: `
+      <label for="document-url">Document link</label>
+      <div class="input-frame">
+        <i data-lucide="file-text" aria-hidden="true"></i>
+        <input id="document-url" name="url" type="text" inputmode="url" placeholder="https://example.com/menu.pdf" autocapitalize="off" spellcheck="false" aria-describedby="field-hint">
+      </div>
+      <p class="field-hint" id="field-hint"></p>`,
+  },
+  location: {
+    name: 'Location',
+    hint: 'Enter a street address or a share link from your maps app.',
+    placeholder: 'Enter a location to preview a code.',
+    fields: `
+      <label for="location">Address or map link</label>
+      <div class="input-frame">
+        <i data-lucide="map-pin" aria-hidden="true"></i>
+        <input id="location" name="location" type="text" placeholder="10 Downing Street, London" aria-describedby="field-hint">
+      </div>
+      <p class="field-hint" id="field-hint"></p>`,
+  },
+  social: {
+    name: 'Social',
+    hint: 'A profile URL works for any platform. Select a platform to use a handle.',
+    placeholder: 'Enter a profile link or handle to preview a code.',
+    fields: `
+      <div class="field-row social-fields">
+        <label>Platform <select name="platform"><option value="instagram">Instagram</option><option value="linkedin">LinkedIn</option><option value="tiktok">TikTok</option><option value="youtube">YouTube</option><option value="x">X</option></select></label>
+        <label>Profile URL or handle <input name="profile" type="text" placeholder="@yourname or https://…" autocapitalize="off" spellcheck="false" aria-describedby="field-hint"></label>
+      </div>
+      <p class="field-hint" id="field-hint"></p>`,
+  },
   text: {
     name: 'Text',
     hint: 'Scanners will display these words directly.',
@@ -93,6 +128,39 @@ function httpUrl(value) {
   return url.href;
 }
 
+function looksLikeLink(value) {
+  return /^(?:[a-z][a-z\d+.-]*:\/\/|\/\/|www\.|[\w.-]+\.[a-z]{2,}\b)/i.test(value) && !/\s/.test(value);
+}
+
+function locationPayload({ location }) {
+  const place = location.trim();
+  if (!place) return '';
+  if (looksLikeLink(place)) return httpUrl(place);
+  const map = new URL('https://www.google.com/maps/search/');
+  map.searchParams.set('api', '1');
+  map.searchParams.set('query', place);
+  return map.href;
+}
+
+const profilePrefixes = {
+  instagram: 'https://www.instagram.com/',
+  linkedin: 'https://www.linkedin.com/in/',
+  tiktok: 'https://www.tiktok.com/@',
+  youtube: 'https://www.youtube.com/@',
+  x: 'https://x.com/',
+};
+
+function socialPayload({ platform, profile }) {
+  const value = profile.trim();
+  if (!value) return '';
+  if (looksLikeLink(value) && (value.includes('/') || value.startsWith('www.'))) return httpUrl(value);
+  const handle = value.replace(/^@/, '');
+  if (!/^[\w.-]+$/.test(handle) || handle === '.' || handle === '..') {
+    throw new Error('Enter a complete profile URL or a handle, such as @yourname.');
+  }
+  return `${profilePrefixes[platform]}${encodeURIComponent(handle)}`;
+}
+
 function phoneNumber(value) {
   const phone = value.trim();
   if (!phone) return '';
@@ -155,6 +223,9 @@ function contactPayload(values, form) {
 
 const encoders = {
   link: ({ url }) => httpUrl(url),
+  document: ({ url }) => httpUrl(url),
+  location: locationPayload,
+  social: socialPayload,
   text: ({ text }) => text.trim() ? text : '',
   wifi: wifiPayload,
   email: emailPayload,

@@ -9,7 +9,6 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@fontsource/instrument-serif": "5.3.1",
     "@fontsource-variable/dm-sans": "5.3.1",
     "lucide": "1.88.0",
     "qrcode": "1.5.4"

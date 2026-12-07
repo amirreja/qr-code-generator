@@ -1,6 +1,6 @@
 # Imprint
 
-A free static QR code studio for links, text, Wi-Fi, email, calls, and vCards. Style the code in a live preview and export it as SVG or PNG at up to 2048 × 2048 pixels.
+A free static QR code studio for links, documents, text, vCards, locations, Wi-Fi, social profiles, email, and phone numbers. Choose a design preset or customize the code in a live preview, then export it as SVG or PNG at up to 2048 × 2048 pixels.
 
 QR content stays in the browser. Imprint has no CRM, accounts, tracking, or backend. The generated code contains the destination or text directly. Changes to that encoded content require a new code.
 
@@ -19,12 +19,12 @@ Run `npm run build` to create the static site in `dist/`. Run `npm run preview` 
 
 | Product | What Imprint takes from the workflow |
 | --- | --- |
-| [Scanova](https://scanova.io/) | Put the quick generator first and give each content type inputs specific to its purpose. |
+| [Scanova](https://scanova.io/) | Keep the type picker, content fields, design gallery, and download controls together. |
 | [QRCode Monkey](https://www.qrcode-monkey.com/) | Keep color, shape, and a resolution-independent SVG export within easy reach. |
 | [Adobe Express](https://www.adobe.com/express/feature/image/qr-code-generator) | Explain the workflow in three steps and use a print example to show where QR codes are useful. |
 | [QR Code Generator](https://www.qr-code-generator.com/) | Explain static QR codes, their lifetime, and common questions alongside the generator. |
 
-Imprint uses an editorial print-studio design, six static content types, a scan contrast check, and exports directly from one workbench.
+Imprint has nine static content types, five design presets, and a contrast check. A document code points to an existing share URL. A location code accepts a map link or builds a Google Maps search URL from an address.
 
 ## Private GitHub Pages and search metadata
 
