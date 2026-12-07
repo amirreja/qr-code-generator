@@ -1,6 +1,8 @@
-name: Deploy private Pages
+name: Deploy GitHub Pages
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -9,11 +11,12 @@ permissions:
   id-token: write
 
 concurrency:
-  group: private-pages
+  group: github-pages
   cancel-in-progress: false
 
 jobs:
   deploy:
+    if: github.event_name == 'workflow_dispatch' || github.event.repository.has_pages
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -24,21 +27,23 @@ jobs:
         with:
           node-version: '22'
           cache: npm
+      - uses: actions/configure-pages@v5
+        id: pages
       - run: npm ci
-      - run: npm run build
-      - name: Verify private GitHub repository and Pages site
+      - name: Build Imprint
         env:
           GH_TOKEN: ${{ github.token }}
+          PAGES_URL: ${{ steps.pages.outputs.base_url }}
         run: |
-          repo_private=$(gh api "repos/$GITHUB_REPOSITORY" --jq '.private')
-          site_public=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq '.public')
-          if [[ "$repo_private" != "true" || "$site_public" != "false" ]]; then
-            echo 'Set both the GitHub repository and its Pages site to private before deploying.' >&2
-            exit 1
+          pages_public=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq '.public')
+          if [[ "$pages_public" == "true" ]]; then
+            IMPRINT_PUBLIC_URL="$PAGES_URL" npm run build
+          else
+            npm run build
           fi
       - uses: actions/upload-pages-artifact@v4
         with:
           path: dist
-      - name: Deploy private Pages site
+      - name: Deploy Imprint
         id: deployment
         uses: actions/deploy-pages@v4

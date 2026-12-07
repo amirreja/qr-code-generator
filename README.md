@@ -48,15 +48,13 @@ flowchart LR
 
 Imprint has twelve static content types, five design presets, and a contrast check. Document, image, and audio codes use existing share URLs. A location code accepts a map link or builds a Google Maps search URL from an address.
 
-## Private GitHub Pages and search metadata
+## GitHub Pages hosting
 
-GitHub Enterprise Cloud organizations can publish [private GitHub Pages project sites](https://docs.github.com/en/enterprise-cloud@latest/pages/getting-started-with-github-pages/changing-the-visibility-of-your-github-pages-site). GitHub can serve Pages publicly from a private repository, so verify the site visibility separately.
+1. In [repository settings](https://github.com/amirreja/qr-code-generator/settings/pages), select **GitHub Actions** under **Build and deployment → Source**.
+2. Run [Deploy GitHub Pages](https://github.com/amirreja/qr-code-generator/actions/workflows/pages.yml) from the Actions tab for the first release. After Pages is enabled, pushes to `main` also deploy the site.
+3. Open the Pages URL from the deployment summary.
 
-1. Push this repository to a private repository in an eligible organization.
-2. In **Settings → Pages**, choose **GitHub Actions** as the source and **Private** as the site visibility.
-3. Run **Deploy private Pages** from the Actions tab. The workflow checks both repository and Pages visibility before deploying. On success, the workflow shows the access-controlled Pages URL.
-
-The build ships with a page title, description, social metadata, static guide and FAQ content, and WebApplication structured data. It uses `noindex, nofollow` for private distribution. Privacy comes from host access control. A deliberately public release would need its own canonical URL, absolute social preview URL, and updated indexing setting.
+The public Pages build sets a canonical URL and an absolute social preview image for each page. Local and private builds use `noindex, nofollow`.
 
 ## Python CLI
 

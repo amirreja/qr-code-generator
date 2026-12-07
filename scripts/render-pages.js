@@ -81,7 +81,7 @@ function renderQuestions(questions) {
           </details>`).join('\n          ');
 }
 
-function renderPage(category, [layout, workbench, homeGuide]) {
+function renderPage(category, [layout, workbench, homeGuide], publicBase) {
   const type = category?.type ?? 'link';
   const root = category ? '../../' : './';
   const hasExample = !category;
@@ -89,9 +89,15 @@ function renderPage(category, [layout, workbench, homeGuide]) {
   const description = category?.description ?? 'Create and download free static QR codes for websites, documents, Wi-Fi, images, audio, calendar events, and more.';
   const directory = renderDirectory(category, root);
   const guide = category ? renderCategoryGuide(category) : template(homeGuide, { root });
+  const canonical = publicBase ? escapeHtml(new URL(categoryRoute(category), publicBase).href) : '';
+  const socialImage = publicBase ? new URL('imprint-print-study.webp', publicBase).href : `${root}imprint-print-study.webp`;
 
   return template(layout, {
     root,
+    indexing: canonical
+      ? `<link rel="canonical" href="${canonical}">\n    <meta property="og:url" content="${canonical}">`
+      : '<meta name="robots" content="noindex, nofollow">',
+    socialImage: escapeHtml(socialImage),
     title: escapeHtml(`${name} | Imprint`),
     description: escapeHtml(description),
     schema: JSON.stringify({
@@ -124,13 +130,18 @@ function renderPage(category, [layout, workbench, homeGuide]) {
   });
 }
 
-export async function renderPages() {
+function categoryRoute(category) {
+  return category ? `qr/${category.slug}/` : '';
+}
+
+export async function renderPages(publicUrl) {
   const sources = await Promise.all(templates.map(path => readFile(path, 'utf8')));
+  const publicBase = publicUrl ? new URL(`${publicUrl.replace(/\/$/, '')}/`) : null;
   return Object.fromEntries(await Promise.all([null, ...categories].map(async category => {
-    const route = category ? `qr/${category.slug}/` : '';
+    const route = categoryRoute(category);
     const file = fileURLToPath(new URL(`../${route}index.html`, import.meta.url));
     await mkdir(dirname(file), { recursive: true });
-    await writeFile(file, renderPage(category, sources));
+    await writeFile(file, renderPage(category, sources, publicBase));
     return [category?.slug ?? 'home', file];
   })));
 }

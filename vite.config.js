@@ -4,7 +4,7 @@ import { renderPages, templateFiles } from './scripts/render-pages.js';
 export default defineConfig(async ({ isPreview }) => ({
   base: './',
   appType: 'mpa',
-  build: isPreview ? {} : { rolldownOptions: { input: await renderPages() } },
+  build: isPreview ? {} : { rolldownOptions: { input: await renderPages(process.env.IMPRINT_PUBLIC_URL) } },
   plugins: [
     {
       name: 'imprint-page-templates',
