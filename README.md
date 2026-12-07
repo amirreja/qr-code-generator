@@ -1,6 +1,6 @@
 # Imprint
 
-[Open the live QR code generator](https://imprint-qr-generator.solidpelican16.chatgpt.site). Sign in with the ChatGPT account that owns the site.
+[Open the live QR code generator](https://amirreja.github.io/qr-code-generator/).
 
 A free static QR code studio with twelve tools for websites, documents, text, contact cards, locations, Wi-Fi, social profiles, email, phone numbers, images, audio, and calendar events. Choose a design preset or customize the code in a live preview, then export it as SVG or PNG at up to 2048 × 2048 pixels.
 
