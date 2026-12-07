@@ -1,7 +1,7 @@
 import '@fontsource-variable/dm-sans/wght.css';
 import './styles.css';
 import {
-  AlignLeft, ArrowUp, ArrowUpRight, AtSign, AudioLines, CalendarDays, ChevronDown, Contact, Download,
+  AlignLeft, ArrowDown, ArrowUp, ArrowUpRight, AtSign, AudioLines, CalendarDays, ChevronDown, Contact, Download,
   Eye, EyeOff, FileText, Globe, Image, Infinity, Layers, Link2, Mail, MapPin,
   Phone, Pipette, Plus, QrCode, RotateCcw, ShieldCheck, SlidersHorizontal,
   Wifi, createIcons,
@@ -10,7 +10,7 @@ import { encoders, panels, readFields, renderFields } from './content.js';
 import { createMatrix, createPng, drawSvg, hasContrast } from './qr.js';
 
 const icons = {
-  AlignLeft, ArrowUp, ArrowUpRight, AtSign, AudioLines, CalendarDays, ChevronDown, Contact, Download,
+  AlignLeft, ArrowDown, ArrowUp, ArrowUpRight, AtSign, AudioLines, CalendarDays, ChevronDown, Contact, Download,
   Eye, EyeOff, FileText, Globe, Image, Infinity, Layers, Link2, Mail, MapPin,
   Phone, Pipette, Plus, QrCode, RotateCcw, ShieldCheck, SlidersHorizontal, Wifi,
 };
