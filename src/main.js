@@ -1,0 +1,261 @@
+import '@fontsource/instrument-serif/latin-400.css';
+import '@fontsource/instrument-serif/latin-400-italic.css';
+import '@fontsource-variable/dm-sans/wght.css';
+import './styles.css';
+import {
+  AlignLeft, ArrowUp, ArrowUpRight, Contact, Download, Eye, EyeOff, Globe,
+  Infinity, Layers, Link2, Mail, Phone, Pipette, Plus, QrCode, RotateCcw,
+  ShieldCheck, Wifi, createIcons,
+} from 'lucide';
+import { encoders, panels, readFields } from './content.js';
+import { createMatrix, createPng, drawSvg, hasContrast } from './qr.js';
+
+const icons = {
+  AlignLeft, ArrowUp, ArrowUpRight, Contact, Download, Eye, EyeOff, Globe,
+  Infinity, Layers, Link2, Mail, Phone, Pipette, Plus, QrCode, RotateCcw,
+  ShieldCheck, Wifi,
+};
+
+const panel = document.querySelector('#content-fields');
+const tabs = Array.from(document.querySelectorAll('[data-type]'));
+const art = document.querySelector('#qr-art');
+const empty = document.querySelector('#preview-empty');
+const emptyMessage = empty.querySelector('p');
+const previewState = document.querySelector('#preview-state');
+const previewStatus = document.querySelector('#preview-status');
+const pngButton = document.querySelector('#download-png');
+const svgButton = document.querySelector('#download-svg');
+const outputSize = document.querySelector('#export-size');
+const exportStatus = document.querySelector('#export-status');
+const foreground = document.querySelector('#foreground');
+const background = document.querySelector('#background');
+const colorFields = document.querySelector('#color-fields');
+const contrastWarning = document.querySelector('#contrast-warning');
+const colorToggle = document.querySelector('#toggle-colors');
+const paletteInputs = Array.from(document.querySelectorAll('[name="palette"]'));
+const shapeInputs = Array.from(document.querySelectorAll('[name="shape"]'));
+
+const defaultColors = { foreground: '#222820', background: '#ffffff' };
+const savedFields = new Map();
+let activeType = 'link';
+let lastPayload = '';
+let matrix;
+let animationFrame;
+let exporting = false;
+
+function updateIcons() {
+  createIcons({ icons, attrs: { 'aria-hidden': 'true', 'stroke-width': '1.65' } });
+}
+
+function selectedStyle() {
+  return {
+    foreground: foreground.value,
+    background: background.value,
+    shape: shapeInputs.find(input => input.checked).value,
+  };
+}
+
+function previewFeedback(state, label) {
+  previewState.dataset.state = state;
+  if (previewStatus.textContent !== label) previewStatus.textContent = label;
+}
+
+function setDownloadsEnabled(enabled) {
+  pngButton.disabled = !enabled || exporting;
+  svgButton.disabled = !enabled;
+}
+
+function updatePreview() {
+  const fields = readFields(panel);
+  const hint = panel.querySelector('#field-hint');
+  const style = selectedStyle();
+  const readable = hasContrast(style);
+  let payload = '';
+  let error = '';
+
+  try {
+    payload = encoders[activeType](fields, panel);
+    if (payload !== lastPayload) {
+      matrix = payload ? createMatrix(payload) : undefined;
+      lastPayload = payload;
+    }
+  } catch (cause) {
+    error = payload ? 'This content is too long for one QR code. Try a shorter version.' : cause.message;
+    matrix = undefined;
+    lastPayload = '';
+  }
+
+  hint.textContent = error || panels[activeType].hint;
+  hint.classList.toggle('field-error', Boolean(error));
+  contrastWarning.hidden = readable;
+  art.hidden = !matrix;
+  empty.hidden = Boolean(matrix);
+  setDownloadsEnabled(Boolean(matrix) && readable);
+
+  if (matrix) {
+    art.innerHTML = drawSvg(matrix, style, 512);
+    art.setAttribute('aria-label', `QR code preview for ${panels[activeType].name}`);
+    previewFeedback(readable ? 'ready' : 'error', readable ? 'Code ready' : 'Low contrast');
+  } else {
+    art.replaceChildren();
+    emptyMessage.textContent = error ? 'Check the content to preview a code.' : panels[activeType].placeholder;
+    previewFeedback(error ? 'error' : 'waiting', error ? 'Check input' : 'Waiting for input');
+  }
+}
+
+function schedulePreview() {
+  cancelAnimationFrame(animationFrame);
+  animationFrame = requestAnimationFrame(updatePreview);
+}
+
+function updateWifiFields() {
+  const passwordInput = panel.querySelector('[name="password"]');
+  const openNetwork = panel.querySelector('[name="security"]').value === 'nopass';
+  passwordInput.disabled = openNetwork;
+  panel.querySelector('#password-field').hidden = openNetwork;
+}
+
+function chooseType(nextTab) {
+  if (nextTab.dataset.type === activeType) return;
+
+  savedFields.set(activeType, readFields(panel));
+  activeType = nextTab.dataset.type;
+
+  for (const tab of tabs) {
+    tab.setAttribute('aria-selected', String(tab === nextTab));
+    tab.tabIndex = tab === nextTab ? 0 : -1;
+  }
+
+  panel.innerHTML = panels[activeType].fields;
+  panel.setAttribute('aria-labelledby', nextTab.id);
+  for (const [name, value] of Object.entries(savedFields.get(activeType) || {})) {
+    const field = panel.querySelector(`[name="${name}"]`);
+    if (field.type === 'checkbox') field.checked = value;
+    else field.value = value;
+  }
+
+  if (activeType === 'wifi') updateWifiFields();
+  updateIcons();
+  updatePreview();
+}
+
+for (const tab of tabs) {
+  tab.addEventListener('click', () => chooseType(tab));
+}
+
+document.querySelector('.type-tabs').addEventListener('keydown', event => {
+  const current = tabs.indexOf(event.target);
+  const shortcuts = {
+    ArrowLeft: (current + tabs.length - 1) % tabs.length,
+    ArrowRight: (current + 1) % tabs.length,
+    Home: 0,
+    End: tabs.length - 1,
+  };
+  if (current < 0 || !Object.hasOwn(shortcuts, event.key)) return;
+  event.preventDefault();
+  const next = tabs[shortcuts[event.key]];
+  chooseType(next);
+  next.focus();
+});
+
+panel.addEventListener('input', schedulePreview);
+panel.addEventListener('change', event => {
+  if (event.target.name === 'security') updateWifiFields();
+  schedulePreview();
+});
+panel.addEventListener('click', event => {
+  const button = event.target.closest('.password-toggle');
+  if (!button) return;
+  const passwordInput = panel.querySelector('[name="password"]');
+  const reveal = passwordInput.type === 'password';
+  passwordInput.type = reveal ? 'text' : 'password';
+  button.setAttribute('aria-pressed', String(reveal));
+  button.setAttribute('aria-label', `${reveal ? 'Hide' : 'Show'} Wi-Fi password`);
+  button.innerHTML = `<i data-lucide="${reveal ? 'eye-off' : 'eye'}" aria-hidden="true"></i>`;
+  updateIcons();
+});
+
+for (const input of shapeInputs) input.addEventListener('change', schedulePreview);
+for (const input of paletteInputs) {
+  input.addEventListener('change', () => {
+    foreground.value = input.value;
+    background.value = defaultColors.background;
+    matchPalette();
+    schedulePreview();
+  });
+}
+
+function matchPalette() {
+  for (const input of paletteInputs) {
+    input.checked = input.value === foreground.value && background.value === defaultColors.background;
+  }
+  colorToggle.classList.toggle('is-custom', !paletteInputs.some(input => input.checked));
+}
+
+for (const input of [foreground, background]) {
+  input.addEventListener('input', () => {
+    matchPalette();
+    schedulePreview();
+  });
+}
+
+colorToggle.addEventListener('click', () => {
+  colorFields.hidden = !colorFields.hidden;
+  colorToggle.setAttribute('aria-expanded', String(!colorFields.hidden));
+});
+document.querySelector('#reset-style').addEventListener('click', () => {
+  foreground.value = defaultColors.foreground;
+  background.value = defaultColors.background;
+  shapeInputs[0].checked = true;
+  matchPalette();
+  schedulePreview();
+});
+
+function download(blob, extension, type) {
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = `imprint-${type}-qr.${extension}`;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  window.setTimeout(() => URL.revokeObjectURL(url), 15000);
+}
+
+function exportArt(pixels) {
+  updatePreview();
+  const style = selectedStyle();
+  return matrix && hasContrast(style) ? drawSvg(matrix, style, pixels) : '';
+}
+
+svgButton.addEventListener('click', () => {
+  const svg = exportArt(1024);
+  if (!svg) return;
+  download(new Blob([svg], { type: 'image/svg+xml' }), 'svg', activeType);
+  exportStatus.textContent = 'SVG download started.';
+});
+
+pngButton.addEventListener('click', async () => {
+  const type = activeType;
+  const pixels = Number(outputSize.value);
+  const svg = exportArt(pixels);
+  if (!svg) return;
+
+  exporting = true;
+  pngButton.disabled = true;
+  exportStatus.textContent = 'Preparing your PNG.';
+  try {
+    const png = await createPng(svg, pixels);
+    download(png, 'png', type);
+    exportStatus.textContent = 'PNG download started.';
+  } catch {
+    exportStatus.textContent = 'PNG export failed. Try SVG or a smaller PNG size.';
+    previewFeedback('error', 'PNG export failed');
+  } finally {
+    exporting = false;
+    setDownloadsEnabled(Boolean(matrix) && hasContrast(selectedStyle()));
+  }
+});
+
+updateIcons();
+updatePreview();

@@ -1,10 +1,44 @@
-# QR Code Generator
+# Imprint
 
-Generate a PNG QR code from a URL or a short piece of text. The generator runs locally and works offline after installation.
+A free static QR code studio for links, text, Wi-Fi, email, calls, and vCards. Style the code in a live preview and export it as SVG or PNG at up to 2048 × 2048 pixels.
 
-## Setup
+QR content stays in the browser. Imprint has no CRM, accounts, tracking, or backend. The generated code contains the destination or text directly. Changes to that encoded content require a new code.
 
-With Python 3.9 or later, create and activate a virtual environment, then install the dependency.
+## Run the web app
+
+Use Node.js 22.12 or later.
+
+```sh
+npm ci
+npm run dev
+```
+
+Run `npm run build` to create the static site in `dist/`. Run `npm run preview` to test that build locally. Assets use relative paths so the site can be served from a GitHub Pages project path.
+
+## Product research
+
+| Product | What Imprint takes from the workflow |
+| --- | --- |
+| [Scanova](https://scanova.io/) | Put the quick generator first and give each content type inputs specific to its purpose. |
+| [QRCode Monkey](https://www.qrcode-monkey.com/) | Keep color, shape, and a resolution-independent SVG export within easy reach. |
+| [Adobe Express](https://www.adobe.com/express/feature/image/qr-code-generator) | Explain the workflow in three steps and use a print example to show where QR codes are useful. |
+| [QR Code Generator](https://www.qr-code-generator.com/) | Explain static QR codes, their lifetime, and common questions alongside the generator. |
+
+Imprint uses an editorial print-studio design, six static content types, a scan contrast check, and exports directly from one workbench.
+
+## Private GitHub Pages and search metadata
+
+GitHub Enterprise Cloud organizations can publish [private GitHub Pages project sites](https://docs.github.com/en/enterprise-cloud@latest/pages/getting-started-with-github-pages/changing-the-visibility-of-your-github-pages-site). GitHub can serve Pages publicly from a private repository, so verify the site visibility separately.
+
+1. Push this repository to a private repository in an eligible organization.
+2. In **Settings → Pages**, choose **GitHub Actions** as the source and **Private** as the site visibility.
+3. Run **Deploy private Pages** from the Actions tab. The workflow checks both repository and Pages visibility before deploying. On success, the workflow shows the access-controlled Pages URL.
+
+The build ships with a page title, description, social metadata, static guide and FAQ content, and WebApplication structured data. It uses `noindex, nofollow` for private distribution. Privacy comes from host access control. A deliberately public release would need its own canonical URL, absolute social preview URL, and updated indexing setting.
+
+## Python CLI
+
+The original Python tool also generates PNG codes offline after installation. Use Python 3.9 or later.
 
 ```sh
 python -m venv .venv
@@ -13,8 +47,6 @@ python -m pip install -r requirements.txt
 ```
 
 On Windows PowerShell, activate with `.\.venv\Scripts\Activate.ps1`.
-
-## Usage
 
 ```sh
 python generate_qr.py "https://example.com" --output website.png
