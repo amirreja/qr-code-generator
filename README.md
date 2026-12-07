@@ -42,6 +42,7 @@ flowchart LR
 | Product | What Imprint takes from the workflow |
 | --- | --- |
 | [Scanova](https://scanova.io/) | Keep the type picker, content fields, design gallery, and download controls together. |
+| [QR Code AI](https://qrcode-ai.com/en-IN) | Give immediate feedback in the preview and show business examples that link directly to the right generator. |
 | [QRCode Monkey](https://www.qrcode-monkey.com/) | Keep color, shape, and a resolution-independent SVG export within easy reach. |
 | [Adobe Express](https://www.adobe.com/express/feature/image/qr-code-generator) | Explain the workflow in three steps and use a print example to show where QR codes are useful. |
 | [QR Code Generator](https://www.qr-code-generator.com/) | Explain static QR codes, their lifetime, and common questions alongside the generator. |

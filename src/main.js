@@ -7,7 +7,7 @@ import {
   Wifi, createIcons,
 } from 'lucide';
 import { encoders, panels, readFields, renderFields } from './content.js';
-import { createMatrix, createPng, drawSvg, hasContrast } from './qr.js';
+import { createMatrix, createPng, drawSvg, hasContrast, measureContrast } from './qr.js';
 
 const icons = {
   AlignLeft, ArrowDown, ArrowUp, ArrowUpRight, AtSign, AudioLines, CalendarDays, ChevronDown, Contact, Download,
@@ -22,6 +22,7 @@ const empty = document.querySelector('#preview-empty');
 const emptyMessage = empty.querySelector('p');
 const previewState = document.querySelector('#preview-state');
 const previewStatus = document.querySelector('#preview-status');
+const contrastValue = document.querySelector('#contrast-value');
 const pngButton = document.querySelector('#download-png');
 const svgButton = document.querySelector('#download-svg');
 const outputSize = document.querySelector('#export-size');
@@ -75,7 +76,7 @@ function updatePreview() {
   const fields = readFields(panel);
   const hint = panel.querySelector('#field-hint');
   const style = selectedStyle();
-  const readable = hasContrast(style);
+  const { ratio, readable } = measureContrast(style);
   let payload = '';
   let error = '';
 
@@ -94,6 +95,7 @@ function updatePreview() {
   hint.textContent = error || panels[activeType].hint;
   hint.classList.toggle('field-error', Boolean(error));
   contrastWarning.hidden = readable;
+  contrastValue.textContent = `${ratio.toFixed(1)}:1`;
   art.hidden = !matrix;
   empty.hidden = Boolean(matrix);
   setDownloadsEnabled(Boolean(matrix) && readable);

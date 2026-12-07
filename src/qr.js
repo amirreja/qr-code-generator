@@ -38,8 +38,13 @@ function luminance(hex) {
   return 0.2126 * red + 0.7152 * green + 0.0722 * blue;
 }
 
-export function hasContrast({ foreground, background }) {
-  return (luminance(background) + 0.05) / (luminance(foreground) + 0.05) >= 4.5;
+export function measureContrast({ foreground, background }) {
+  const ratio = (luminance(background) + 0.05) / (luminance(foreground) + 0.05);
+  return { ratio: Math.max(ratio, 1 / ratio), readable: ratio >= 4.5 };
+}
+
+export function hasContrast(style) {
+  return measureContrast(style).readable;
 }
 
 export async function createPng(svg, pixels) {

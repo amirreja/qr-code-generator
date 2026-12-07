@@ -1,6 +1,13 @@
+export const categoryGroups = {
+  media: 'Links and media',
+  contact: 'Contact and social',
+  inPerson: 'In-person sharing',
+};
+
 export const categories = [
   {
     type: 'link',
+    group: 'media',
     slug: 'website',
     name: 'Website',
     tab: 'Link',
@@ -14,6 +21,7 @@ export const categories = [
   },
   {
     type: 'document',
+    group: 'media',
     slug: 'document',
     name: 'Document',
     icon: 'file-text',
@@ -26,6 +34,7 @@ export const categories = [
   },
   {
     type: 'text',
+    group: 'inPerson',
     slug: 'text',
     name: 'Text',
     icon: 'align-left',
@@ -38,6 +47,7 @@ export const categories = [
   },
   {
     type: 'contact',
+    group: 'contact',
     slug: 'business-card',
     name: 'Business card',
     tab: 'Contact',
@@ -51,6 +61,7 @@ export const categories = [
   },
   {
     type: 'location',
+    group: 'inPerson',
     slug: 'location',
     name: 'Location',
     icon: 'map-pin',
@@ -63,6 +74,7 @@ export const categories = [
   },
   {
     type: 'wifi',
+    group: 'inPerson',
     slug: 'wifi',
     name: 'Wi-Fi',
     icon: 'wifi',
@@ -75,6 +87,7 @@ export const categories = [
   },
   {
     type: 'social',
+    group: 'contact',
     slug: 'social-media',
     name: 'Social media',
     tab: 'Social',
@@ -88,6 +101,7 @@ export const categories = [
   },
   {
     type: 'email',
+    group: 'contact',
     slug: 'email',
     name: 'Email',
     icon: 'mail',
@@ -100,6 +114,7 @@ export const categories = [
   },
   {
     type: 'phone',
+    group: 'contact',
     slug: 'phone',
     name: 'Phone',
     icon: 'phone',
@@ -112,6 +127,7 @@ export const categories = [
   },
   {
     type: 'image',
+    group: 'media',
     slug: 'image',
     name: 'Image',
     icon: 'image',
@@ -124,6 +140,7 @@ export const categories = [
   },
   {
     type: 'audio',
+    group: 'media',
     slug: 'audio',
     name: 'Audio',
     icon: 'audio-lines',
@@ -136,6 +153,7 @@ export const categories = [
   },
   {
     type: 'calendar',
+    group: 'inPerson',
     slug: 'calendar',
     name: 'Calendar event',
     tab: 'Calendar',

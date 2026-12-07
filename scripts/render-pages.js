@@ -1,7 +1,7 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { categories } from '../src/categories.js';
+import { categories, categoryGroups } from '../src/categories.js';
 import { panels, renderFields } from '../src/content.js';
 
 const templates = ['page', 'workbench', 'home-guide'].map(name => new URL(`../templates/${name}.html`, import.meta.url));
@@ -13,6 +13,7 @@ const homeQuestions = [
   ['Will my QR code expire?', 'A static QR code stores the data you entered directly in the image and has no expiration date. If it points to a website or file, that address needs to stay available.'],
   ['Can I change a code after printing?', 'To change the information embedded in a static QR code, generate and print a new one. You can still update the content at an existing website address.'],
   ['Is the content I enter private?', 'Imprint processes the QR content in your browser. Anyone who can see the QR image can scan its contents, including a Wi-Fi password.'],
+  ['How do I test a QR code before printing?', 'Scan a proof at the intended size and distance. Check that the destination opens on a phone and keep a clear margin around the code.'],
 ];
 const formatQuestion = ['Which file format should I download?', 'PNG works well for websites and documents. SVG stays sharp at any size, making it a good choice for signs, packaging, and other printed materials.'];
 const designSteps = [
@@ -40,10 +41,27 @@ function renderTabs(selectedType) {
   }).join('\n              ');
 }
 
+function renderCards(cards, root, related = false) {
+  return `<ul class="directory-grid${related ? ' directory-related' : ''}">
+          ${cards.map(tool => `<li>
+            <a class="tool-card" href="${root}qr/${tool.slug}/">
+              <span class="tool-card-icon"><i data-lucide="${tool.icon}" aria-hidden="true"></i></span>
+              <span class="tool-card-copy"><strong>${escapeHtml(tool.name)}</strong><span>${escapeHtml(tool.summary)}</span></span>
+              <i class="tool-card-arrow" data-lucide="arrow-up-right" aria-hidden="true"></i>
+            </a>
+          </li>`).join('\n          ')}
+        </ul>`;
+}
+
 function renderDirectory(category, root) {
-  const tools = category ? category.related.map(type => byType.get(type)) : categories;
   const heading = category ? 'Related QR tools' : 'Explore QR code types';
   const id = category ? 'related-qr-types' : 'qr-types';
+  const directory = category
+    ? renderCards(category.related.map(type => byType.get(type)), root, true)
+    : Object.entries(categoryGroups).map(([group, label]) => `<div class="directory-group">
+          <h3>${escapeHtml(label)}</h3>
+          ${renderCards(categories.filter(tool => tool.group === group), root)}
+        </div>`).join('\n        ');
 
   return `<section class="shell tool-directory" id="${id}" aria-labelledby="${id}-title">
         <div class="directory-heading">
@@ -53,15 +71,7 @@ function renderDirectory(category, root) {
           </div>
           ${category ? `<a class="guide-link" href="${root}#qr-types">See all QR types <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>` : ''}
         </div>
-        <ul class="directory-grid${category ? ' directory-related' : ''}">
-          ${tools.map(tool => `<li>
-            <a class="tool-card" href="${root}qr/${tool.slug}/">
-              <span class="tool-card-icon"><i data-lucide="${tool.icon}" aria-hidden="true"></i></span>
-              <span class="tool-card-copy"><strong>${escapeHtml(tool.name)}</strong><span>${escapeHtml(tool.summary)}</span></span>
-              <i class="tool-card-arrow" data-lucide="arrow-up-right" aria-hidden="true"></i>
-            </a>
-          </li>`).join('\n          ')}
-        </ul>
+        ${directory}
       </section>`;
 }
 
@@ -71,6 +81,32 @@ function renderCategoryGuide(category) {
         <ol class="steps category-steps">
           ${[category.instruction, ...designSteps].map(([title, text]) => `<li><div><h3>${escapeHtml(title)}</h3><p>${escapeHtml(text)}</p></div></li>`).join('\n          ')}
         </ol>
+      </section>`;
+}
+
+function renderUseCases(root) {
+  const examples = [
+    ['document', 'Menus and product guides', 'Share a hosted PDF from a table sign, package, or counter display.', 'Create a document code'],
+    ['wifi', 'Guest Wi-Fi', 'Put a QR code at reception so visitors can join your guest network from their phones.', 'Create a Wi-Fi code'],
+    ['calendar', 'Events and invitations', 'Let guests save the date, time, and venue from a flyer or invitation.', 'Create a calendar code'],
+  ];
+  return `<section class="business-cases" id="use-cases" aria-labelledby="use-cases-title">
+        <div class="shell">
+          <div class="directory-heading">
+            <div><h2 id="use-cases-title">QR codes for business</h2><p>Connect the things people see in person with the information they need on their phones.</p></div>
+          </div>
+          <div class="case-grid">
+            ${examples.map(([type, title, description, action]) => {
+              const tool = byType.get(type);
+              return `<article class="case-card">
+                <span class="tool-card-icon"><i data-lucide="${tool.icon}" aria-hidden="true"></i></span>
+                <h3>${escapeHtml(title)}</h3>
+                <p>${escapeHtml(description)}</p>
+                <a class="guide-link" href="${root}qr/${tool.slug}/">${escapeHtml(action)} <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+              </article>`;
+            }).join('\n            ')}
+          </div>
+        </div>
       </section>`;
 }
 
@@ -111,12 +147,14 @@ function renderPage(category, [layout, workbench, homeGuide], publicBase) {
       inLanguage: 'en',
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
     }).replaceAll('<', '\\u003c'),
-    mastheadClass: category ? ' category-masthead' : '',
+    mastheadClass: category ? ' category-masthead' : ' masthead-home',
     breadcrumbs: category ? `<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="${root}#qr-types">QR generators</a><span aria-hidden="true">/</span><span aria-current="page">${escapeHtml(category.name)}</span></nav>` : '',
     heading: category
       ? `${escapeHtml(category.name)} <span class="heading-subject">QR code</span> <span class="heading-accent">generator</span>`
       : 'Free <span class="heading-subject">QR code</span> <span class="heading-accent">generator</span>',
-    intro: escapeHtml(category?.intro ?? 'Make a free QR code for anything from a website or guest network to an image, recording, or calendar event.'),
+    intro: escapeHtml(category?.intro ?? 'Create a QR code for a link, Wi-Fi network, file, or event. Pick a design and download it in seconds.'),
+    heroAction: category ? '' : '<a class="hero-action" href="#generator">Create a QR code <i data-lucide="arrow-down" aria-hidden="true"></i></a>',
+    heroArt: category ? '' : '<div class="hero-art" aria-hidden="true"></div>',
     workbench: template(workbench, {
       type, tabs: renderTabs(type), fields: renderFields(type, hasExample),
       state: hasExample ? 'ready' : 'waiting',
@@ -124,7 +162,7 @@ function renderPage(category, [layout, workbench, homeGuide], publicBase) {
       hideArt: hasExample ? '' : ' hidden', hideEmpty: hasExample ? ' hidden' : '',
       emptyMessage: escapeHtml(panels[type].placeholder),
     }),
-    sections: category ? `${guide}\n      ${directory}` : `${directory}\n      ${guide}`,
+    sections: category ? `${guide}\n      ${directory}` : `${directory}\n      ${renderUseCases(root)}\n      ${guide}`,
     faqTitle: category ? `${escapeHtml(category.name)} QR code FAQ` : 'Frequently asked questions',
     questions: renderQuestions(category ? [category.question, homeQuestions[1], formatQuestion] : [...homeQuestions, formatQuestion]),
   });

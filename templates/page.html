@@ -26,6 +26,7 @@
         </a>
         <nav class="site-nav" aria-label="Main navigation">
           <a href="#generator" aria-current="location">Generator</a>
+          <a href="{{root}}#use-cases">Use cases</a>
           <a href="#how-it-works">How it works</a>
           <a href="#faq">FAQ</a>
         </nav>
@@ -36,9 +37,13 @@
     <main id="top">
       <div class="generator-area">
         <section class="shell masthead{{mastheadClass}}" aria-labelledby="page-title">
-          {{breadcrumbs}}
-          <h1 id="page-title">{{heading}}</h1>
-          <p class="intro">{{intro}}</p>
+          <div class="masthead-copy">
+            {{breadcrumbs}}
+            <h1 id="page-title">{{heading}}</h1>
+            <p class="intro">{{intro}}</p>
+            {{heroAction}}
+          </div>
+          {{heroArt}}
         </section>
 
         <section class="shell" id="generator" aria-label="QR code generator">
@@ -60,11 +65,27 @@
 
     <footer class="site-footer">
       <div class="shell footer-inner">
-        <a class="wordmark" href="{{root}}" aria-label="Imprint home">
-          <span class="brand-mark" aria-hidden="true"><i data-lucide="qr-code"></i></span>
-          <span>imprint<span class="wordmark-dot">.</span></span>
-        </a>
-        <p>Free static QR codes.</p>
+        <div class="footer-brand">
+          <a class="wordmark" href="{{root}}" aria-label="Imprint home">
+            <span class="brand-mark" aria-hidden="true"><i data-lucide="qr-code"></i></span>
+            <span>imprint<span class="wordmark-dot">.</span></span>
+          </a>
+          <p>Free QR codes for print and digital projects.</p>
+        </div>
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <div>
+            <p>Product</p>
+            <a href="#generator">Generator</a>
+            <a href="{{root}}#qr-types">QR types</a>
+            <a href="{{root}}#use-cases">Business use cases</a>
+          </div>
+          <div>
+            <p>Resources</p>
+            <a href="#how-it-works">How it works</a>
+            <a href="#faq">FAQ</a>
+            <a href="https://github.com/amirreja/qr-code-generator">GitHub</a>
+          </div>
+        </nav>
         <a href="#top" class="back-top">Back to top <i data-lucide="arrow-up" aria-hidden="true"></i></a>
       </div>
     </footer>
